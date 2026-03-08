@@ -1,0 +1,315 @@
+/* screen - reports-list-page */
+
+.reports-list-page {
+  align-items: flex-start;
+  background-color: var(--lightbackgroundpaper);
+  border: 1px none;
+  display: flex;
+  flex-direction: column;
+  height: 1634px;
+  max-width: 100%;
+}
+
+.reports-list-page .upload-photo {
+  align-items: flex-end;
+  border-radius: 0px 0px 10px 10px;
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  position: relative;
+  width: 1132px;
+}
+
+.reports-list-page .deta {
+  align-items: flex-start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  position: relative;
+}
+
+.reports-list-page .title {
+  color: var(--lightprimarydark);
+  font-weight: 500;
+  line-height: 72px;
+  margin-top: -1.00px;
+  position: relative;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.reports-list-page .payment {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* height: 326px; */
+  position: relative;
+  width: 1132px;
+}
+
+.reports-list-page .heading {
+  align-self: stretch;
+  height: 58px;
+  min-width: 1132px;
+  position: relative;
+}
+
+.reports-list-page .heading-1 {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  position: relative;
+  width: 206px;
+}
+
+.reports-list-page .icon {
+  height: 40px;
+  min-width: 40px;
+  position: relative;
+}
+
+.reports-list-page .text {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  margin-right: -100.00px;
+  position: relative;
+  width: 250px;
+}
+
+.reports-list-page .common {
+  color: var(--lighttextprimary);
+  font-weight: 500;
+  line-height: 32px;
+  margin-right: -21.00px;
+  margin-top: -1.00px;
+  position: relative;
+  white-space: nowrap;
+  width: 271px;
+}
+
+.reports-list-page .most-asked-questions {
+  color: var(--lighttextsecondary);
+  font-weight: 400;
+  line-height: 21px;
+  margin-right: -152.00px;
+  position: relative;
+  white-space: nowrap;
+  width: 402px;
+}
+
+.reports-list-page .accordion {
+  align-items: flex-start;
+  align-self: stretch;
+  box-shadow: 0px 1px 3px #4c4e641f , 0px 1px 1px #4c4e6424 , 0px 2px 1px -1px #4c4e6433;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: -175.00px;
+  position: relative;
+}
+.reports-list-page .accordion-item {
+  align-items: flex-start;
+  background-color: var(--lightbackgroundpaper);
+  border-radius: 8px 8px 0px 0px;
+  flex-direction: column;
+  height: auto;
+  padding: 15px 0;
+}
+
+.reports-list-page .accordion-summary {
+  align-items: center;
+  padding: 0px 20px;
+}
+
+.reports-list-page .icon-1 {
+  align-items: flex-start;
+  display: flex;
+  position: relative;
+  width: fit-content;
+}
+
+.reports-list-page .person-outline {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .typography {
+  align-items: flex-start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 13.5px 0px;
+  position: relative;
+}
+
+.reports-list-page .typography-body1 {
+  align-self: stretch;
+  color: var(--lighttextprimary);
+  font-weight: 400;
+  line-height: 24px;
+  margin-top: -1.00px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.reports-list-page .accordion-expand-icon {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.reports-list-page .button {
+  align-items: center;
+  background-color: var(--lightinfomain);
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px -4px #4c4e646b;
+  display: flex;
+  flex-direction: column;
+  height: 41px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 150px;
+}
+
+.reports-list-page .unstyled-button {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: -4.50px;
+  margin-right: -4.50px;
+  margin-top: -0.50px;
+  padding: 8px 26px;
+  position: relative;
+  width: fit-content;
+}
+
+.reports-list-page .button-1 {
+  color: var(--lightbackgroundpaper);
+  font-weight: 500;
+  line-height: 26px;
+  margin-top: -1.00px;
+  position: relative;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.reports-list-page .person-outline-1 {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .typography-1 {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  padding: 13.5px 0px;
+  position: relative;
+  width: 257px;
+}
+
+.reports-list-page .divider-container {
+  align-items: flex-start;
+  background-color: var(--lightbackgroundpaper);
+  display: flex;
+  flex-direction: column;
+}
+
+.reports-list-page .divider-horizontal {
+  border: 1px solid;
+  border-color: #ffffff;
+  height: 1px;
+  min-width: 1132px;
+}
+
+.reports-list-page .container {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 32px;
+}
+
+.reports-list-page .content-paste {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .repeat {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .container-1 {
+  height: 24px;
+  min-width: 32px;
+  position: relative;
+}
+
+.reports-list-page .deta-2 {
+  margin-top: 203px;
+}
+
+.reports-list-page .accordion-1 {
+  align-items: flex-start;
+  box-shadow: 0px 1px 3px #4c4e641f , 0px 1px 1px #4c4e6424 , 0px 2px 1px -1px #4c4e6433;
+  flex-direction: column;
+  margin-bottom: -56.00px;
+}
+
+.reports-list-page .mail-outline {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .mail-outline-1 {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .accordion-2 {
+  align-self: stretch;
+  display: flex;
+  position: relative;
+}
+
+.reports-list-page .content-paste-4 {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
+
+.reports-list-page .deta-3 {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* height: 331px; */
+  justify-content: center;
+  position: relative;
+  width: 1132px;
+}
+
+.reports-list-page .divider {
+  align-self: stretch;
+  position: relative;
+  /* height: 30px; */
+}
+
+.reports-list-page .repeat-4 {
+  height: 24px;
+  min-width: 24px;
+  position: relative;
+}
