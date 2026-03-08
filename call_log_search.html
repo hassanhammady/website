@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" type="image/png" href="https://animaproject.s3.amazonaws.com/home/favicon.png" />
+    <meta name="og:type" content="website" />
+    <meta name="twitter:card" content="photo" />
+    <link rel="stylesheet" type="text/css" href="https://jotformcalllogforms.s3.amazonaws.com/airtablefrontpage/css/patient-info.css" />
+    <link rel="stylesheet" type="text/css" href="css/search-1.css" />
+    <link rel="stylesheet" type="text/css" href="css/search-but-no-results.css" />
+    <link rel="stylesheet" type="text/css" href="css/search-with-results.css" />
+    <link rel="stylesheet" type="text/css" href="css/styleguide.css" />
+    <link rel="stylesheet" type="text/css" href="css/globals.css" />
+    <style>
+      :focus-visible {
+        outline: 1px solid #ccc;
+      }
+      .loading:before {
+         content: '';
+         position: fixed;
+         top:0;
+         bottom: 0;
+         right: 0;
+         left: 0;
+         background: rgba(0,0,0,.8);
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         z-index: 999999999999;
+         font-size: 48px;
+         color: #fff;
+         height: 100%;
+      }
+      .display-none {
+        display: none!important;
+      }
+      .btn-primary {
+        display: inline-block;
+        margin-bottom: 0;
+        font-weight: 400;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        cursor: pointer;
+        background-image: none;
+        border: 1px solid transparent;
+        padding: 10px 16px;
+        font-size: 18px;
+        line-height: 1.3333333;
+        border-radius: 6px;
+        line-height: 1.42857143;
+        border-radius: 4px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        color: #fff;
+        background-color: #337ab7;
+        border-color: #2e6da4;
+      }
+      .loading.square {
+        text-align: center;
+      }
+      .loading.square span {
+        position: relative;
+        top: 200px;
+        z-index: 999999999999;
+        font-size: 48px;
+        color: #FFF;
+        font-weight: bold;
+      }
+
+      /* The Modal (background) ADDED NEW */
+      .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        padding-top: 20px; /* Location of the box */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+      }
+      /* Modal Content */
+      .modal-content {
+        background-color: #fefefe;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 90%;
+      }
+      /* The Close Button */
+      .close,.pocClose {
+        color: #aaaaaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .close:hover,
+      .close:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .pocClose:hover,
+      .pocClose:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      ::placeholder {
+        font-weight:300;
+        color: #AAA;
+      }
+      @media only screen and (max-width: 1300px) {
+       .search-with-results .vertical-navbar,
+       .search-with-results .table {
+          width: 95%!important;
+        }
+      } 
+      @media screen and (max-width:768px) {
+        .container-center-horizontal {
+          flex-direction:column
+        }
+        .table-1 {
+          margin-top: 10px;
+          margin-bottom: 10px;
+        }
+        .lighttypographyh5,.lighttypographyh2,.lighttypographyh1 {
+          font-size: 24px!important;
+          padding: 5px;
+        }
+        .search-with-results .row,.search-with-results .vertical-navbar, .search-with-results .table, .table-1{
+          flex-direction:column!important
+        }
+        .data-grid,.data-grid-header-1,.data-grid-header-2,.search-with-results .search, .data-grid-cell-1, .search-with-results .data-grid-cell-4, .btnResidential, .search-with-results .typography, .search-with-results .container-3, .btnDay{
+          width:100%
+        }
+        .btn-primary {
+          margin:5px;
+          width:100%
+        }    
+        .patient-info .address {
+          white-space: break-spaces;
+        }  
+      }
+    </style>
+  </head>
+  <body class="patient-info" style="margin: 0; background: #ffffff" > <!-- remove class please -->
+
+    <!-- Loader-->
+
+    <div class='loading square display-none'>
+      <span>Searching ...</span>
+    </div>
+
+    <input type="hidden" id="anPageName" name="page" value="search-with-results" />
+    <div class="container-center-horizontal " style="pointer-events: unset!important;">
+      <div class="search-with-results screen">
+        <div class="vertical-navbar" style="justify-content: space-between;border-radius: 7px;">
+          <div class="search">
+            <div class="icon-button">
+              <div class="unstyled-icon-button"><img class="icon-search" src="img/search.svg" alt="icon-search" /></div>
+            </div>
+            <input class="search-for-a-patient lighttypographybody-1" id="search_input" placeholder="Search using Client Name" style="width: 100%;background: #f5f5f7;border: none;padding: 20px 40px;font-weight: bold;color: #333;">
+            <!-- <input class="search-for-a-patient lighttypographybody-1" id="search_input" placeholder="Search using Client Name" style="width: 100%;background: #f5f5f7;border: none;padding: 20px 40px;font-weight: bold;color: #333;" onkeypress="return restrictCharacters(event)"> -->
+          </div>
+          <button type="button" id="search" class="btn-primary" style="margin-right: 10px;">Search</button>
+          <button type="button" id="unknown" class="btn-primary" style="margin-right: 10px;">Unknown</button>
+        </div>
+        <div class="table">
+          <div class="row" style="flex-direction: row;gap:0;width:100%">
+            <article class="data-grid-header data-grid">
+              <div class="container">
+                <div class="typography-2 typography-12">
+                  <div class="typography-body1 typography-12 lightcomponentstable-header">PATIENT NAME</div>
+                </div>
+              </div>
+              <div class="separator-container">
+                <div class="icon-separator"></div>
+              </div>
+            </article>
+            <article class="data-grid-header-1 data-grid-header-4">
+              <div class="container">
+                <div class="typography-3 typography-12">
+                  <div class="typography-body1 typography-12 lightcomponentstable-header">DATE OF BIRTH</div>
+                </div>
+              </div>
+              <div class="separator-container">
+                <div class="icon-separator"></div>
+              </div>
+            </article>
+            <article class="data-grid-header-2 data-grid-header-4">
+              <div class="container">
+                <div class="typography-4 typography-12">
+                  <div class="typography-body1 typography-12 lightcomponentstable-header">ACTIONS</div>
+                </div>
+              </div>
+              <div class="separator-container">
+                <div class="icon-separator"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="table" id="table">
+          <div class="row">
+          </div>
+          <div class="congratulations-john" style="width: 100%;height: 300px;">
+            <div class="data" style="text-align: center;">
+              <h1 class="x2856 lighttypographyh5" style="font-size: 50px;margin-top: 25px;">Search for a patient to add a call log</h1>
+            </div>
+            <div class="image">
+              <div class="overlap-group1 overlap">
+                <div class="overlap-group overlap">
+                  <img class="x0199-1" src="img/0199-1@2x.png" alt="0199 1" style="height: 186px;left: 46%;position: absolute;top: 10%;width: 121px;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day Modal ADDED NEW -->
+        <div id="myModalDay" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h1 class="name lighttypographyh2" style="margin-bottom: 10px;">Select an agency</h1>
+                <div class="card-1 card-5">
+                    <div class="about">
+                        <div class="list-2 list-17">
+                            <div class="unique-medical-care lighttypographyh6">
+                                <h1>Please select a day program</h1>
+                            </div>
+                        </div>
+                        <div class="checkbox-w-form-group" id="day_programs"></div>
+                        <div class="checkbox-w-form-group display-none" id="dpLoading">
+                          <span style="font-size: 24px;font-weight: bold;">loading </span>
+                          <img src="https://jotformcalllogforms.s3.amazonaws.com/airtablefrontpage/img/loading.gif" alt="loading gif" style="max-width: 20%;height: auto;">
+                        </div>
+                    </div>
+                </div>
+                <div class="deta day_continue_button display-none" style="margin-top:20px">
+                    <div class="button-1" style="background-color: #5db921;">
+                        <div class="unstyled-button-1 unstyled-button-6">
+                            <div class="content">
+                                <div class="masked-icon">
+                                    <img class="account-check-outline" src="img/account-check-outline.svg" alt="account-check-outline">
+                                </div>
+                                <a class="button-2 lightcomponentsbutton-medium day_continue" style="cursor:pointer" target="_blank">Continue</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Residential Modal ADDED NEW -->
+        <div id="myModalResidential" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeR">&times;</span>
+                <h1 class="name lighttypographyh2" style="margin-bottom: 10px;">Select an agency</h1>
+                <div class="card-1 card-5">
+                    <div class="about">
+                        <div class="list-2 list-17">
+                            <div class="unique-medical-care lighttypographyh6">
+                                <h1>Please select a residential program</h1>
+                            </div>
+                        </div>
+                        <div class="checkbox-w-form-group" id="residential_programs"></div>
+                        <div class="checkbox-w-form-group display-none" id="rpLoading">
+                          <span style="font-size: 24px;font-weight: bold;">loading </span>
+                          <img src="https://jotformcalllogforms.s3.amazonaws.com/airtablefrontpage/img/loading.gif" alt="loading gif" style="max-width: 20%;height: auto;">
+                        </div>
+                    </div>
+                </div>
+                <div class="deta residential_continue_button display-none" style="margin-top:20px">
+                    <div class="button-1" style="background-color: #5db921;">
+                        <div class="unstyled-button-1 unstyled-button-6">
+                            <div class="content">
+                                <div class="masked-icon">
+                                    <img class="account-check-outline" src="img/account-check-outline.svg" alt="account-check-outline">
+                                </div>
+                                <a class="button-2 lightcomponentsbutton-medium residential_continue" style="cursor:pointer" target="_blank">Continue</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/airtable.min.js"></script>
+    <!-- <script src="js/call_log_search.js"></script> -->
+    <script src="js/CALL_LOG_SEARCH_SAVE_TIME.js"></script>
+    <script>
+      function restrictCharacters(event) {
+          var char = String.fromCharCode(event.which);
+          if (!/[a-zA-Z0-9/ ]/.test(char)) {
+              event.preventDefault();
+              return false;
+          }
+          return true;
+      }
+      $(document).ready(function(){
+        var queryString = document.referrer
+        if (queryString.includes('https://jotformcalllogforms.s3.amazonaws.com/Reports/individualCallLogListNurse.html')) {
+          console.log('url',queryString)
+          // const queryString = window.location.search;
+          const urlParams = new URLSearchParams(queryString);
+          const urlNurseId = urlParams.get('nurseid');
+          localStorage.setItem("urlNurseId", urlNurseId);
+          console.log('Nurse id set')
+
+          // const queryNameString = window.location.search;
+          const urlNameParams = new URLSearchParams(queryString);
+          const urlNurseName = urlNameParams.get('nursename');
+          localStorage.setItem("urlNurseName", urlNurseName);
+          console.log('Nurse name set')
+        }
+      })
+    </script>
+
+  </body>
+</html>

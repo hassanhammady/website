@@ -1,0 +1,127 @@
+:root { 
+  --lightactiondisabled-background: #4c4e641f;
+  --lightactionfocus: #4c4e641f;
+  --lightbackgroundpage-header-background: #f5f5f7;
+  --lightbackgroundpaper: #ffffff;
+  --lightcommonblack: #000000;
+  --lightcommonwhite: #ffffff;
+  --lighterrorcontrast: #ffffff;
+  --lightinfocontrast: #ffffff;
+  --lightotherdivider: #4c4e641f;
+  --lightprimarycontrast: #ffffff;
+  --lightprimarydark: #062069;
+  --lightprimarymain: #00268e;
+  --lightsecondarycontrast: #ffffff;
+  --lightstatesactive-menu: #00268e;
+  --lightstatescontained-hover-background: #5db921;
+  --lightsuccesscontrast: #ffffff;
+  --lighttextprimary: #4c4e64de;
+  --lighttextsecondary: #4c4e6499;
+  --lightwarningcontrast: #ffffff;
+  --stylesmenu-drawer: #ffffff;
+ 
+  --font-size-l: 20px;
+  --font-size-m: 16px;
+  --font-size-s: 14px;
+  --font-size-xl: 24px;
+  --font-size-xs: 12px;
+  --font-size-xxl: 60px;
+ 
+  --font-family-inter: "Inter", Helvetica;
+  --font-family-roboto: "Roboto", Helvetica;
+}
+.lighttypographyh2 {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-xxl);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.lighttypographyh5 {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-xl);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.lighttypographyh6 {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-l);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.15px;
+}
+
+.lighttypographybody-1 {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-m);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.15px;
+}
+
+.lighttypographybody-1-semibold {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-m);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.lightcomponentsbutton-medium {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-s);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+.lightcomponentstable-header {
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.17px;
+}
+
+.darktypographysubtitle-2 {
+  font-family: var(--font-family-roboto);
+  font-size: var(--font-size-s);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.inter-bold-black-14px {
+  color: var(--lightcommonblack);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-s);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.inter-bold-black-16px {
+  color: var(--lightcommonblack);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-m);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.roboto-bold-trout-14px {
+  color: var(--lighttextprimary);
+  font-family: var(--font-family-roboto);
+  font-size: var(--font-size-s);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.inter-bold-resolution-blue-16px {
+  color: var(--lightprimarymain);
+  font-family: var(--font-family-inter);
+  font-size: var(--font-size-m);
+  font-style: normal;
+  font-weight: 700;
+}
