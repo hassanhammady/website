@@ -25,6 +25,7 @@ function cleanEmp($e) {
     return ['id' => $e['id'], 'name' => mb_substr($name, 0, 100), 'days' => array_values(array_unique($days))];
 }
 
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') out(200, ['ok' => true, 'message' => 'api.php is working']);
 $in = json_decode(file_get_contents('php://input'), true);
 if (!is_array($in)) out(400, ['error' => 'bad request']);
 if (!hash_equals(PW_HASH, hash('sha256', 'att|' . (string)($in['pw'] ?? '')))) {
