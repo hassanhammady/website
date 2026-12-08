@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attendance Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d21;--mut:#6b7280;--bd:#e5e7eb;--ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;--ac:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1c1f26;--tx:#f1f3f5;--mut:#9aa1ad;--bd:#2d323b;--ok:#4ade80;--okbg:#14351f;--no:#f87171;--nobg:#3b1818;--ac:#60a5fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1c1f26;--tx:#f1f3f5;--mut:#9aa1ad;--bd:#2d323b;--ok:#4ade80;--okbg:#14351f;--no:#f87171;--nobg:#3b1818;--ac:#60a5fa;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 12px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:15px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+input[type=text],input[type=date],input[type=month]{padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px;max-width:100%}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}
+.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.come.on{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:600}
+.abs.on{background:var(--nobg);color:var(--no);border-color:var(--no);font-weight:600}
+.mut{color:var(--mut);font-size:14px}
+.days{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.days button{width:40px;height:34px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--mut);font-size:13px}
+.days button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{display:flex;gap:8px;margin:10px 0}
+.sum div{flex:1;text-align:center;padding:8px;border-radius:10px;background:var(--card);border:1px solid var(--bd)}
+.sum b{display:block;font-size:20px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border:1px solid var(--bd);padding:5px 6px;text-align:center;white-space:nowrap}
+td.n,th.n{text-align:left;position:sticky;left:0;background:var(--card)}
+.P{color:var(--ok);font-weight:700}.A{color:var(--no);font-weight:700}.O{color:var(--mut)}
+.hide{display:none!important}
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;z-index:9}
+#gate .box{width:100%;max-width:340px;text-align:center}
+#gate input{width:100%;margin:12px 0 8px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center}
+@media print{nav,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="box card"><div style="font-size:40px">🔒</div><h1>Attendance Tracker</h1>
+<input type="password" id="pw" placeholder="Password" autocomplete="current-password" style="padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px">
+<button class="btn p" id="unlock" style="width:100%">Unlock</button><div id="gerr" class="mut" style="color:var(--no);margin-top:8px"></div></div></div>
+<main id="app" class="hide">
+<div class="top"><h1>📋 Attendance Tracker</h1><button class="btn" id="lock">🔒 Lock</button></div>
+<nav class="noprint">
+  <button data-t="today">Daily</button>
+  <button data-t="emp">Employees</button>
+  <button data-t="rep">Report</button>
+</nav>
+<div id="stat" class="mut" style="margin-bottom:8px"></div>
+<section id="today"></section>
+<section id="emp" class="hide"></section>
+<section id="rep" class="hide"></section>
+</main>
+<script>
+function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),i,j,res='',words=[],al=ascii.length*8,hash=[],k=[],pc=0,ic={};
+for(var c=2;pc<64;c++)if(!ic[c]){for(i=0;i<313;i+=c)ic[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}
+ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);words[i>>2]|=j<<((3-i)%4)*8}
+words[words.length]=((al/mw)|0);words[words.length]=al;
+for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+const PWH='9d87f3ec6f3d5b0c91fee4c579d346b73cdc00c0a22bead6ef8ae2e5df7a23f9';
+function unlockUI(){document.getElementById('gate').classList.add('hide');document.getElementById('app').classList.remove('hide')}
+function tryUnlock(){const p=document.getElementById('pw').value;
+  if(sha256('att|'+p)===PWH){try{sessionStorage.setItem('att_auth','1')}catch(e){}document.getElementById('pw').value='';unlockUI()}
+  else{const g=document.getElementById('gerr');g.textContent='Wrong password';setTimeout(()=>{g.textContent=''},2500)}}
+document.getElementById('unlock').onclick=tryUnlock;
+document.getElementById('pw').onkeydown=e=>{if(e.key==='Enter')tryUnlock()};
+document.getElementById('lock').onclick=()=>{try{sessionStorage.removeItem('att_auth')}catch(e){}document.getElementById('app').classList.add('hide');document.getElementById('gate').classList.remove('hide')};
+try{if(sessionStorage.getItem('att_auth')==='1')unlockUI()}catch(e){}
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let S={emps:[],rec:{}};
+try{const r=localStorage.getItem('att_v1');if(r){const p=JSON.parse(r);if(p&&p.emps&&p.rec)S=p}}catch(e){}
+function idb(){return new Promise((res,rej)=>{const q=indexedDB.open('att_db',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbSet(v){try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(v,'S')}catch(e){}}
+async function idbGet(){try{const d=await idb();return await new Promise(r=>{const g=d.transaction('k').objectStore('k').get('S');g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)})}catch(e){return null}}
+async function idbPut(k,v){try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(v,k)}catch(e){}}
+async function idbRead(k){try{const d=await idb();return await new Promise(r=>{const g=d.transaction('k').objectStore('k').get(k);g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)})}catch(e){return null}}
+function chk(){let ok=false;try{localStorage.setItem('att_t','1');ok=localStorage.getItem('att_t')==='1'}catch(e){}
+  const st=document.getElementById('stat');if(st){st.textContent=ok?'💾 Saving on this phone: ON':'⚠️ This browser blocks saving. Open the file in Chrome/Safari and use Backup data often.';st.style.color=ok?'var(--ok)':'var(--no)'}}
+window.onerror=function(m){const st=document.getElementById('stat');if(st){st.textContent='Error: '+m;st.style.color='var(--no)'}};
+function persistLocal(){const j=JSON.stringify(S);try{localStorage.setItem('att_v1',j)}catch(e){}idbSet(j)}
+let wt=null;
+function save(){S.ts=Date.now();persistLocal();clearTimeout(wt);wt=setTimeout(writeDir,400)}
+(async()=>{
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+  const j=await idbGet();
+  try{const p=j&&JSON.parse(j);if(p&&p.emps&&p.rec&&(p.ts||0)>(S.ts||0)){S=p;try{localStorage.setItem('att_v1',j)}catch(e){}render()}else if(S.emps.length)idbSet(JSON.stringify(S))}catch(e){}
+})();
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+let curDate=iso(new Date()),curMonth=iso(new Date()).slice(0,7),tab='today';
+function el(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k==='class')e.className=props[k];else if(k.startsWith('on'))e[k]=props[k];else e.setAttribute(k,props[k])}kids.forEach(c=>e.append(c));return e}
+const expected=(emp,ds)=>emp.days.includes(parse(ds).getDay());
+
+function showTab(t){tab=t;['today','emp','rep'].forEach(x=>$(x).classList.toggle('hide',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+
+function setMark(id,v){
+  const d=S.rec[curDate]=S.rec[curDate]||{};
+  if(d[id]===v)delete d[id];else d[id]=v;
+  save();renderToday();
+}
+function renderToday(){
+  const root=$('today');root.textContent='';
+  const di=el('input',{type:'date',value:curDate});
+  di.onchange=()=>{if(di.value){curDate=di.value;renderToday()}};
+  root.append(el('div',{class:'card row'},el('b',{},DN[parse(curDate).getDay()]),di));
+  const list=S.emps.filter(e=>expected(e,curDate));
+  const rec=S.rec[curDate]||{};
+  const c=list.filter(e=>rec[e.id]==='P').length,a=list.filter(e=>rec[e.id]==='A').length;
+  if(!S.emps.length){root.append(el('div',{class:'card mut'},'No employees yet. Go to the Employees tab and add them.'));return}
+  root.append(el('div',{class:'mut'},'Expected to come today: '+list.length));
+  const sum=el('div',{class:'sum'});
+  [['Came',c],['Absent',a],['Not marked',list.length-c-a]].forEach(([l,n])=>sum.append(el('div',{},el('b',{},String(n)),l)));
+  root.append(sum);
+  if(!list.length)root.append(el('div',{class:'card mut'},'Nobody is scheduled on this day.'));
+  list.forEach(e=>{
+    root.append(el('div',{class:'card row'},el('b',{},e.name),
+      el('span',{},
+        el('button',{class:'btn come'+(rec[e.id]==='P'?' on':''),onclick:()=>setMark(e.id,'P')},'✓ Came'),' ',
+        el('button',{class:'btn abs'+(rec[e.id]==='A'?' on':''),onclick:()=>setMark(e.id,'A')},'✗ Absent'))));
+  });
+  const others=S.emps.filter(e=>!expected(e,curDate));
+  if(others.length)root.append(el('div',{class:'mut'},'Not scheduled: '+others.map(e=>e.name).join(', ')));
+}
+function renderEmp(){
+  const root=$('emp');root.textContent='';
+  const inp=el('input',{type:'text',placeholder:'Employee name'});
+  const add=()=>{const n=inp.value.trim();if(!n)return;S.emps.push({id:'e'+Date.now().toString(36)+Math.floor(Math.random()*99),name:n,days:[1,2,3,4,5]});save();renderEmp()};
+  inp.onkeydown=e=>{if(e.key==='Enter')add()};
+  root.append(el('div',{class:'card row'},inp,el('button',{class:'btn p',onclick:add},'Add')));
+  root.append(el('div',{class:'mut',style:'margin-bottom:8px'},'Tap the days each employee normally works.'));
+  S.emps.forEach(e=>{
+    const days=el('div',{class:'days'});
+    for(let i=0;i<7;i++)days.append(el('button',{class:e.days.includes(i)?'on':'',onclick:()=>{e.days=e.days.includes(i)?e.days.filter(x=>x!==i):[...e.days,i];save();renderEmp()}},DN[i]));
+    const del=el('button',{class:'btn',onclick:()=>{
+      if(del.dataset.s){S.emps=S.emps.filter(x=>x.id!==e.id);for(const d in S.rec)delete S.rec[d][e.id];save();renderEmp()}
+      else{del.dataset.s=1;del.textContent='Tap again to delete';}
+    }},'Delete');
+    root.append(el('div',{class:'card'},el('div',{class:'row'},el('b',{},e.name),del),days));
+  });
+}
+function stats(e,y,m){
+  const last=new Date(y,m,0).getDate(),today=iso(new Date());
+  const cells=[];let P=0,A=0,U=0,X=0;
+  for(let d=1;d<=last;d++){
+    const ds=y+'-'+pad(m)+'-'+pad(d),r=(S.rec[ds]||{})[e.id];
+    let c='';
+    if(r==='P'){c='P';P++}else if(r==='A'){c='A';A++}
+    else if(expected(e,ds)&&ds<=today){c='?';U++}
+    else c='';
+    if(expected(e,ds))X++;
+    cells.push(c);
+  }
+  return{cells,P,A,U,X,last};
+}
+function renderRep(){
+  const root=$('rep');root.textContent='';
+  const mset={};mset[curMonth]=1;
+  const nd=new Date();for(let i=-18;i<=1;i++){const d=new Date(nd.getFullYear(),nd.getMonth()+i,1);mset[d.getFullYear()+'-'+pad(d.getMonth()+1)]=1}
+  for(const d in S.rec)mset[d.slice(0,7)]=1;
+  const mi=el('select',{style:'padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px'});
+  Object.keys(mset).sort().reverse().forEach(k=>{const o=el('option',{value:k},k);if(k===curMonth)o.selected=true;mi.append(o)});
+  mi.onchange=()=>{curMonth=mi.value;renderRep()};
+  const [y,m]=curMonth.split('-').map(Number);
+  const dl=el('button',{class:'btn p noprint',onclick:download},'⬇ Download report');
+  root.append(el('div',{class:'card row noprint'},mi,dl));
+  root.append(el('div',{class:'mut',style:'margin:6px 0'},'P = came, A = absent, ? = not marked yet, blank = not scheduled'));
+  const wrap=el('div',{class:'wrap card'}),t=el('table'),h=el('tr',{},el('th',{class:'n'},'Employee'));
+  for(let d=1;d<=new Date(y,m,0).getDate();d++)h.append(el('th',{},String(d)));
+  ['Came','Absent','Unmarked'].forEach(x=>h.append(el('th',{},x)));
+  t.append(h);
+  S.emps.forEach(e=>{
+    const s=stats(e,y,m),r=el('tr',{},el('td',{class:'n'},e.name));
+    s.cells.forEach(c=>r.append(el('td',{class:c==='?'?'O':c},c)));
+    r.append(el('td',{},String(s.P)),el('td',{},String(s.A)),el('td',{},String(s.U)));
+    t.append(r);
+  });
+  wrap.append(t);root.append(wrap);
+  if(!S.emps.length)root.append(el('div',{class:'mut'},'No employees yet.'));
+  const fi=el('input',{type:'file',accept:'.json,application/json',class:'hide'});fi.onchange=()=>restore(fi.files[0]);
+  root.append(el('div',{class:'card row noprint'},el('button',{class:'btn',onclick:backup},'Backup data'),el('button',{class:'btn',onclick:()=>fi.click()},'Restore backup'),fi));
+  root.append(el('div',{id:'msg',class:'mut noprint'}));
+  root.append(folderCard());
+  const months={};for(const d in S.rec){const n=Object.keys(S.rec[d]).length;if(n)months[d.slice(0,7)]=(months[d.slice(0,7)]||0)+n}
+  const keys=Object.keys(months).sort().reverse(),thisM=iso(new Date()).slice(0,7);
+  const mg=el('div',{class:'card noprint'},el('b',{},'Saved months'),el('div',{class:'mut'},'Data is stored on this phone. Tap a month to view it. Download the report before deleting.'));
+  if(!keys.length)mg.append(el('div',{class:'mut',style:'margin-top:6px'},'Nothing saved yet.'));
+  const delMonths=(list,btn,label)=>{
+    if(!btn.dataset.s){btn.dataset.s=1;btn.textContent='Tap again to confirm delete';return}
+    for(const d of Object.keys(S.rec))if(list.includes(d.slice(0,7)))delete S.rec[d];
+    if(dir)list.forEach(m=>{dir.removeEntry('attendance-'+m+'.csv').catch(()=>{})});
+    save();renderRep();$('msg').textContent='Deleted '+label+'.';
+  };
+  keys.forEach(k=>{
+    const b=el('button',{class:'btn'},'Delete');b.onclick=()=>delMonths([k],b,k);
+    mg.append(el('div',{class:'row',style:'margin-top:8px'},el('button',{class:'btn'+(k===curMonth?' p':''),onclick:()=>{curMonth=k;renderRep()}},k+' ('+months[k]+' marks)'),b));
+  });
+  const old=keys.filter(k=>k<thisM);
+  if(old.length){const b=el('button',{class:'btn',style:'margin-top:12px;width:100%'},'Delete all months before '+thisM);b.onclick=()=>delMonths(old,b,'all previous months');mg.append(b)}
+  root.append(mg);
+}
+
+let dir=null,fmsg='';
+function setF(t){fmsg=t;const x=document.getElementById('fst');if(x)x.textContent=t}
+async function perm(h,ask){try{const o={mode:'readwrite'};if(await h.queryPermission(o)==='granted')return true;if(ask&&await h.requestPermission(o)==='granted')return true}catch(e){}return false}
+async function wfile(name,text){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(text);await w.close()}
+function monthsWithData(){const o={};for(const d in S.rec)if(Object.keys(S.rec[d]).length)o[d.slice(0,7)]=1;return Object.keys(o)}
+async function writeDir(){
+  if(!dir)return;
+  try{
+    if(!(await perm(dir,false))){setF('Folder disconnected. Tap "Reconnect folder".');return}
+    await wfile('attendance-data.json',JSON.stringify(S));
+    for(const m of monthsWithData())await wfile('attendance-'+m+'.csv',csvFor(m));
+    setF('Folder "AttendanceData": saved at '+new Date().toLocaleTimeString());
+  }catch(e){setF('Could not write to folder: '+(e&&e.message||e))}
+}
+async function pickFolder(){
+  try{
+    const parent=await window.showDirectoryPicker({mode:'readwrite'});
+    dir=await parent.getDirectoryHandle('AttendanceData',{create:true});
+    await idbPut('dir',dir);
+    try{const fh=await dir.getFileHandle('attendance-data.json');const p=JSON.parse(await (await fh.getFile()).text());
+      if(p&&p.emps&&p.rec&&(p.ts||0)>(S.ts||0)){S=p;persistLocal();render()}}catch(e){}
+    await writeDir();renderRep();
+  }catch(e){if(!e||e.name!=='AbortError')setF('Could not open folder: '+(e&&e.message||e))}
+}
+async function reconnect(){if(dir&&await perm(dir,true)){await writeDir()}else setF('Permission denied. Choose the folder again.')}
+async function folderInit(){
+  if(!window.showDirectoryPicker)return;
+  try{const h=await idbRead('dir');if(h){dir=h;if(await perm(h,false))await writeDir();else setF('Folder disconnected. Tap "Reconnect folder".')}}catch(e){}
+  if(tab==='rep')renderRep();
+}
+function folderCard(){
+  const c=el('div',{class:'card noprint'},el('b',{},'Data folder'));
+  if(!window.showDirectoryPicker){
+    c.append(el('div',{class:'mut'},'This browser (for example iPhone Safari or Android Chrome) cannot write to a folder. Your data is saved inside the browser. Use "Backup data" regularly to keep a file copy.'));
+    return c;
+  }
+  c.append(el('div',{class:'mut'},'Choose where to keep your data. The app creates a folder called AttendanceData there with attendance-data.json and a CSV for each month, updated automatically.'));
+  c.append(el('div',{class:'row',style:'margin-top:8px'},
+    el('button',{class:'btn p',onclick:pickFolder},dir?'Change folder':'Choose folder'),
+    dir?el('button',{class:'btn',onclick:reconnect},'Reconnect folder'):''));
+  c.append(el('div',{id:'fst',class:'mut',style:'margin-top:6px'},fmsg||(dir?'Folder connected.':'No folder chosen yet.')));
+  return c;
+}
+function csvFor(month){
+  const [y,m]=month.split('-').map(Number),last=new Date(y,m,0).getDate();
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[['Employee','Scheduled days','Came','Absent','Unmarked'].concat(Array.from({length:last},(_,i)=>String(i+1)))];
+  S.emps.forEach(e=>{const s=stats(e,y,m);rows.push([e.name,s.X,s.P,s.A,s.U].concat(s.cells.map(c=>c==='P'?'Came':c==='A'?'Absent':c==='?'?'Not marked':'')))});
+  return '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n');
+}
+function download(){saveFile('attendance-'+curMonth+'.csv',csvFor(curMonth),'text/csv')}
+async function saveFile(name,text,type){
+  const msg=$('msg');
+  try{
+    if(window.claude&&claude.use){
+      const dls=await claude.use('downloads');
+      if(dls){await dls.save({filename:name,data:new Blob([name.endsWith('.csv')?text:text],{type})});if(msg)msg.textContent='Saved '+name+'.';return}
+    }
+  }catch(e){if(msg)msg.textContent=(e&&e.code==='declined')?'Save cancelled.':'Could not save the file.';return}
+  try{
+    const u=URL.createObjectURL(new Blob([text],{type}));
+    const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+    if(msg)msg.textContent='Saved '+name+' (check your Downloads folder).';
+  }catch(e){if(msg)msg.textContent='Could not save the file.'}
+}
+function backup(){saveFile('attendance-backup.json',JSON.stringify(S),'application/json')}
+function restore(f){
+  if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.emps||!p.rec)throw 0;S=p;save();renderRep();$('msg').textContent='Backup restored.'}catch(e){$('msg').textContent='That file is not a valid backup.'}};
+  r.readAsText(f);
+}
+function render(){if(tab==='today')renderToday();else if(tab==='emp')renderEmp();else renderRep()}
+showTab('today');chk();folderInit();
+</script>
+</body>
+</html>
